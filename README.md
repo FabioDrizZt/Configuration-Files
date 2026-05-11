@@ -135,6 +135,8 @@ npm run lint        # Revisa el código
 npm run lint:fix    # Corrige errores automáticamente
 ```
 
+**Ejercitaciones solo con Jest (sin Express en la raíz):** el `package.json` de esta carpeta sirve de **referencia** para APIs con Express/Mongo. Si integrás el kit en una plantilla de ejercicios que ya tiene su propio `package.json` (p. ej. solo `jest`), copiá la carpeta como `Configuration-Files/backend-nodejs/` dentro del repo del assignment y **fusioná** en la raíz únicamente scripts y `devDependencies` de ESLint/Prettier; no añadas `express`/`mongoose` salvo que el ejercicio lo use. Guía paso a paso y tabla de adaptaciones (ESM/CJS, Jest, stubs): en el material del curso, archivo **`instructions_backend.md`**, sección **10** (*Integración de Configuration-Files/backend-nodejs en ejercitaciones y plantillas*).
+
 ---
 
 ## 🛠️ Herramientas Incluidas
