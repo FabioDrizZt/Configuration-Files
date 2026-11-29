@@ -1,58 +1,32 @@
-# Configuración para Proyectos Backend (Node.js + Express + MongoDB)
+# Configuración para Proyectos Backend (Node.js LTS + Express 5 + MongoDB)
 
-Esta configuración está optimizada para proyectos backend con Express y MongoDB.
+Configuración oficial 2027 optimizada para APIs RESTful con **ES Modules (`import/export`)**, **Express 5** (con captura automática de errores `async/await`), **Mongoose 8** y flags nativos de Node.js (`--watch` y `--env-file-if-exists`).
 
 ## 🚀 Instalación
 
-1. Copia todos los archivos de esta carpeta a tu proyecto
-2. Renombra `.env.example` a `.env` y configura tus variables de entorno
-3. Abre una terminal en la carpeta del proyecto y ejecuta:
+1. Copiá todos los archivos de esta carpeta a la raíz de tu servidor Backend.
+2. Duplicá `.env.example` como `.env` y completá tus variables (`PORT=4000`, `MONGO_URI`, `JWT_SECRET`).
+   - _Tip Windows:_ para MongoDB local usá `127.0.0.1` en lugar de `localhost` para evitar rechazos IPv6 (`::1`).
+3. Instalá las dependencias:
    ```bash
    npm install
    ```
-4. Abre VS Code y acepta instalar las extensiones recomendadas
-5. ¡Listo!
+4. Abrí VS Code y aceptá instalar las extensiones recomendadas (incluye **MongoDB for VS Code** y **REST Client** para probar endpoints con archivos `.http`).
 
 ## ✨ Características
 
-- ✅ **ESLint** con reglas de Airbnb para Node.js
-- ✅ **Prettier** para formateo automático
-- ✅ **Node.js --watch** para desarrollo con auto-reload (nativo)
-- ✅ **MongoDB extension** para VS Code
-- ✅ Formateo y corrección automática al guardar
-- ✅ Soporte para variables de entorno con `process.loadEnvFile()` (nativo)
+- ✅ **ES Modules nativos** (`"type": "module"` en `package.json`)
+- ✅ **Express 5** — propaga automáticamente errores de controladores `async/await` al middleware global de errores sin colgar el servidor
+- ✅ **Auto-reload y `.env` 100% nativos de Node.js** (`node --watch --env-file-if-exists=.env`, sin depender de `nodemon` ni `dotenv`)
+- ✅ **ESLint 10 (`eslint.config.mjs`)** con soporte para `globals.node`, `globals.jest`, `_id` de MongoDB y parámetro `next` en middlewares Express
+- ✅ **REST Client (`humao.rest-client`)** para versionar pruebas HTTP (`requests.http`) en Git junto al código
+- ✅ **Puerto `4000` por defecto** para convivir sin colisiones con Live Preview (`5500`) o Vite (`5173`)
 
 ## 📝 Scripts Disponibles
 
-- `npm start` - Inicia el servidor en producción
-- `npm run dev` - Inicia el servidor en desarrollo con auto-reload (usa `node --watch` nativo)
-- `npm run lint` - Revisa el código en busca de errores
-- `npm run lint:fix` - Corrige automáticamente errores
-- `npm run format` - Formatea todo el código
-- `npm run format:check` - Verifica el formato
-
-## 🗄️ Dependencias Incluidas
-
-- **express** - Framework web para Node.js
-- **mongoose** - ODM para MongoDB
-
-## 🔧 Configuración de MongoDB
-
-La extensión de MongoDB para VS Code te permite:
-- Conectar a bases de datos MongoDB
-- Explorar colecciones
-- Ejecutar consultas directamente desde VS Code
-
-## 🎯 Reglas Especiales
-
-- `console.log` permitido (útil para debugging en backend)
-- `_id` permitido en variables (común en MongoDB)
-- Reglas optimizadas para código de servidor
-
-## 🎯 Ideal para
-
-- APIs REST con Express
-- Backends con MongoDB
-- Servidores Node.js
-- Proyectos full-stack
-
+- `npm run dev` — Inicia el servidor con recarga automática y variables `.env` cargadas
+- `npm start` — Inicia el servidor en modo producción
+- `npm run lint` — Revisa el código con ESLint 10
+- `npm run lint:fix` — Corrige errores automáticamente
+- `npm run format` — Formatea con Prettier
+- `npm run format:check` — Verifica el formato sin editar archivos

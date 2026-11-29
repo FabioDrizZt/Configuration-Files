@@ -1,232 +1,67 @@
-# ⚙️ Configuraciones para Proyectos de Desarrollo Web
+# ⚙️ Andamiaje Tecnológico — Configuraciones Oficiales 2027 (Programación II — UCSE)
 
-Este repositorio contiene configuraciones predefinidas para diferentes tipos de proyectos de desarrollo web. Cada carpeta incluye todas las herramientas necesarias para mantener código limpio y profesional.
+Este repositorio provee las **configuraciones de entorno estandarizadas** de la cátedra **Programación II (UCSE)** para acompañar progresivamente los **4 Módulos** del ciclo lectivo sin fricción inicial ni _Carga Cognitiva Extraña_.
 
-## 📁 Estructura del Repositorio
+---
 
+## 📁 Estructura Evolutiva por Módulo
+
+```text
+Configuration-Files/
+├── html-css/         # Módulo 1 (U1–U2): HTML5 + CSS3 + Tailwind + WCAG 2.2 AA (sin Node.js)
+├── backend-nodejs/   # Módulo 2 (U3–U4): Node.js LTS + Express 5 + Mongoose 8 + REST Client
+├── html-css-js/      # Módulo 3 (U5–U6): JS Vanilla (ES6+) + DOM + Fetch API + Stylelint 18
+├── react/            # Módulo 4 (U7–U8): React 19 + Vite 6 + Hooks + Accesibilidad JSX
+└── README.md         # Guía general de uso y política de herramientas en exámenes
 ```
-Configuration Files/
-├── html-css/              # Solo HTML y CSS (sin Node.js necesario)
-├── html-css-js/          # HTML, CSS y JavaScript (requiere Node.js)
-├── react/                # Proyectos React (requiere Node.js)
-├── backend-nodejs/       # Backend con Express y MongoDB (requiere Node.js)
-└── README.md             # Este archivo
-```
+
+| Carpeta               | Módulo Asociado     | Stack Principal                                                                    | ¿Requiere Node.js? |
+| :-------------------- | :------------------ | :--------------------------------------------------------------------------------- | :----------------: |
+| **`html-css/`**       | Módulo 1 · Sprint 1 | HTML5, CSS3, Tailwind CSS, Prettier, `axe-linter` (WCAG 2.2 AA)                    |       ❌ No        |
+| **`backend-nodejs/`** | Módulo 2 · Sprint 2 | Node.js (`--watch`, `--env-file`), Express 5, Mongoose 8, ESLint 10, REST Client   | ✅ Sí (`>= 20.12`) |
+| **`html-css-js/`**    | Módulo 3 · Sprint 3 | JS ES6+ (ES Modules), ESLint 10 Flat Config, Stylelint 18, Prettier 3              | ✅ Sí (`>= 20.12`) |
+| **`react/`**          | Módulo 4 · Sprint 4 | React 19, Vite 6, ESLint 10 (`react-hooks` + `jsx-a11y`), Stylelint 18, Prettier 3 | ✅ Sí (`>= 20.12`) |
+
+---
 
 ## 🚀 Guía Rápida de Uso
 
-### 1. Elige la configuración adecuada
-
-Según tu tipo de proyecto, elige una de estas carpetas:
-
-| Carpeta | Para qué sirve | Requiere Node.js |
-|---------|----------------|------------------|
-| `html-css/` | Proyectos estáticos HTML/CSS | ❌ No |
-| `html-css-js/` | Proyectos con JavaScript vanilla | ✅ Sí |
-| `react/` | Aplicaciones React | ✅ Sí |
-| `backend-nodejs/` | APIs y servidores Node.js | ✅ Sí |
-
-### 2. Copia los archivos a tu proyecto
-
-Copia **todos los archivos** de la carpeta elegida a la raíz de tu proyecto.
-
-### 3. Instala dependencias (si aplica)
-
-Si la configuración requiere Node.js:
-
-```bash
-npm install
-```
-
-### 4. Abre VS Code
-
-Abre tu proyecto en VS Code y acepta instalar las extensiones recomendadas cuando te lo pida.
-
-### 5. ¡Listo!
-
-Ya puedes empezar a trabajar. Las herramientas se activarán automáticamente.
+1. **Elegí la carpeta** según el Módulo o Trabajo Práctico en el que estés trabajando.
+2. **Copiá todos los archivos** (incluyendo los archivos ocultos que empiezan con punto: `.vscode/`, `.prettierrc.json`, `.editorconfig`, `.gitattributes`, etc.) a la raíz de tu proyecto.
+3. **Instalá las dependencias** (en Módulos 2, 3 y 4):
+   ```bash
+   npm install
+   ```
+4. **Abrí el proyecto en VS Code** y hacé clic en **"Instalar"** cuando aparezca la notificación de extensiones recomendadas del workspace.
+5. **¡Listo!** Al guardar (`Ctrl + S`), tu código se formatea automáticamente y **Error Lens** te muestra advertencias de sintaxis y accesibilidad en tiempo real.
 
 ---
 
-## 📋 Detalles de Cada Configuración
+## 🛠️ Estándares Técnicos Incluidos (Edición 2027)
 
-### 🌐 HTML + CSS (`html-css/`)
-
-**Ideal para:** Primeros proyectos, páginas estáticas simples
-
-**Características:**
-- ✅ Formateo automático de HTML y CSS
-- ✅ Validación nativa (sin Node.js)
-- ✅ Auto-cierre de etiquetas
-- ✅ Live Server integrado
-- ✅ Preview de imágenes
-
-**No requiere:** Node.js, npm, ni instalación de paquetes
+- **ESLint 10 (_Flat Config_ — `eslint.config.mjs`):** configuración moderna y limpia basada en `@eslint/js` oficial (cero paquetes deprecados al ejecutar `npm install`), exigiendo `let`/`const` (`no-var`), igualdad estricta (`===`) y reglas de React Hooks / Express según el entorno.
+- **Prettier 3 (`.prettierrc.json`):** configuración JSON agnóstica de CommonJS/ESM con `"endOfLine": "auto"` para evitar falsos errores de salto de línea en Windows.
+- **Stylelint 18 (`.stylelintrc.json`):** validación de CSS estándar compatible con Media Queries clásicas, modernas y directivas de Tailwind CSS.
+- **Accesibilidad Web en Vivo (`deque-systems.vscode-axe-linter` + `eslint-plugin-jsx-a11y`):** detecta antes de entregar incumplimientos de **WCAG 2.2 Nivel AA** (`<img>` sin `alt`, formularios sin `<label>`, roles inválidos).
+- **Higiene Git Multiplataforma (`.gitattributes` + `.editorconfig`):** normaliza finales de línea (`LF`) para que equipos con Windows, Linux y macOS trabajen en el Proyecto Integrador sin conflictos fantasma en sus Pull Requests.
+- **Puertos Desacoplados por Defecto:**
+  - `html-css/` y `html-css-js/` (_Live Preview_): puerto **`5500`**
+  - `react/` (_Vite_): puerto **`5173`**
+  - `backend-nodejs/` (_Express 5_): puerto **`4000`**
 
 ---
 
-### 💻 HTML + CSS + JavaScript (`html-css-js/`)
+## 🤖 Política de Extensiones de IA: Cursada vs. Exámenes Parciales (CG8 / RA9)
 
-**Ideal para:** Proyectos con JavaScript vanilla, cuando necesitas validación estricta
+Este repositorio **no fuerza la instalación de ningún agente de IA** para proteger a los estudiantes durante las instancias evaluativas presenciales:
 
-**Características:**
-- ✅ ESLint con reglas de Airbnb
-- ✅ Stylelint para CSS
-- ✅ Prettier para formateo
-- ✅ Corrección automática de errores
-- ✅ Scripts npm para linting
-
-**Requisitos:** Node.js instalado
-
-**Scripts útiles:**
-```bash
-npm run lint        # Revisa todo el código
-npm run lint:fix    # Corrige errores automáticamente
-npm run format      # Formatea el código
-```
+1. **En el Proyecto Integrador Anual:** se permite usar asistentes de IA Generativa como herramienta profesional de productividad, declarando obligatoriamente su uso y validación manual en cada Pull Request (`## Uso de IA`) y en `DEVLOG.md`.
+2. **En Exámenes Parciales Presenciales (con grabación OBS):**
+   - ✅ **Permitido:** todas las extensiones de este repositorio (`ESLint`, `Prettier`, `Stylelint`, `Error Lens`, `axe-linter`, `REST Client`, `MongoDB`) y **únicamente autocompletado _inline_ sin chat ni prompt** (ej.: **Supermaven** `supermaven.supermaven`).
+   - 🚫 **Estricto — Antes de iniciar OBS en un parcial:** deshabilitá cualquier extensión de chat o agente autónomo (GitHub Copilot Chat, Cursor Agent, Continue, Codeium Chat, etc.) y cerrá aplicaciones personales para cumplir con el protocolo de integridad académica y la **Ley 25.326**.
 
 ---
 
-### ⚛️ React (`react/`)
+## 📚 Nota para Ejercitaciones Automatizadas (Classmoji.io + Jest)
 
-**Ideal para:** Aplicaciones React modernas
-
-**Características:**
-- ✅ ESLint con reglas específicas de React
-- ✅ React Hooks linting
-- ✅ Stylelint para CSS
-- ✅ Snippets de React predefinidos
-- ✅ Soporte completo para JSX
-
-**Requisitos:** Node.js instalado
-
-**Scripts útiles:**
-```bash
-npm run lint        # Revisa código React y CSS
-npm run lint:fix    # Corrige errores automáticamente
-npm run format      # Formatea el código
-```
-
----
-
-### 🗄️ Backend Node.js (`backend-nodejs/`)
-
-**Ideal para:** APIs REST, servidores Express, proyectos con MongoDB
-
-**Características:**
-- ✅ ESLint optimizado para Node.js
-- ✅ Nodemon para desarrollo con auto-reload
-- ✅ Extensión de MongoDB para VS Code
-- ✅ Soporte para variables de entorno (.env)
-- ✅ Reglas específicas para código de servidor
-
-**Requisitos:** Node.js y MongoDB instalados
-
-**Dependencias incluidas:**
-- `express` - Framework web
-- `mongoose` - ODM para MongoDB
-- `dotenv` - Variables de entorno
-
-**Scripts útiles:**
-```bash
-npm start           # Inicia servidor en producción
-npm run dev         # Inicia servidor en desarrollo (con auto-reload)
-npm run lint        # Revisa el código
-npm run lint:fix    # Corrige errores automáticamente
-```
-
-**Ejercitaciones solo con Jest (sin Express en la raíz):** el `package.json` de esta carpeta sirve de **referencia** para APIs con Express/Mongo. Si integrás el kit en una plantilla de ejercicios que ya tiene su propio `package.json` (p. ej. solo `jest`), copiá la carpeta como `Configuration-Files/backend-nodejs/` dentro del repo del assignment y **fusioná** en la raíz únicamente scripts y `devDependencies` de ESLint/Prettier; no añadas `express`/`mongoose` salvo que el ejercicio lo use. Guía paso a paso y tabla de adaptaciones (ESM/CJS, Jest, stubs): en el material del curso, archivo **`instructions_backend.md`**, sección **10** (*Integración de Configuration-Files/backend-nodejs en ejercitaciones y plantillas*).
-
----
-
-## 🛠️ Herramientas Incluidas
-
-Todas las configuraciones incluyen:
-
-### Extensiones de VS Code
-- **Prettier** - Formateo automático
-- **Error Lens** - Muestra errores en línea
-- **Auto Rename Tag** - Renombra etiquetas HTML emparejadas
-- Y más según el tipo de proyecto...
-
-### Configuraciones del Editor
-- Formateo automático al guardar
-- Minimapa deshabilitado
-- Números de línea visibles
-- Word wrap activado
-- Coloreado de brackets
-- Y más...
-
-### Linters y Validadores
-- **ESLint** - Para JavaScript (donde aplica)
-- **Stylelint** - Para CSS (donde aplica)
-- Validación nativa de HTML
-
----
-
-## 📚 Para Profesores
-
-### Recomendación de Uso por Nivel
-
-1. **Principiantes (HTML/CSS)**
-   - Usar `html-css/` - Sin complicaciones, solo extensiones
-
-2. **Intermedio (JavaScript)**
-   - Usar `html-css-js/` - Introducir herramientas profesionales
-
-3. **Avanzado (React)**
-   - Usar `react/` - Configuración completa para React
-
-4. **Backend**
-   - Usar `backend-nodejs/` - Para proyectos de servidor
-
-### Workflow Sugerido
-
-1. **Primera clase:** Instalar VS Code y explicar extensiones
-2. **Proyectos iniciales:** Usar `html-css/` (sin Node.js)
-3. **Cuando introduzcan JS:** Migrar a `html-css-js/` y enseñar `npm install`
-4. **Proyectos React:** Usar `react/`
-5. **Proyectos Backend:** Usar `backend-nodejs/`
-
----
-
-## ❓ Preguntas Frecuentes
-
-### ¿Necesito instalar Node.js para todos los proyectos?
-
-**No.** Solo necesitas Node.js para:
-- `html-css-js/`
-- `react/`
-- `backend-nodejs/`
-
-El proyecto `html-css/` funciona solo con VS Code y sus extensiones.
-
-### ¿Puedo mezclar configuraciones?
-
-**No es recomendable.** Cada carpeta está optimizada para su tipo de proyecto específico. Mezclar configuraciones puede causar conflictos.
-
-### ¿Qué hago si tengo errores al instalar?
-
-1. Asegúrate de tener Node.js instalado (si es necesario)
-2. Verifica que estás en la carpeta correcta del proyecto
-3. Intenta eliminar `node_modules/` y `package-lock.json` y vuelve a ejecutar `npm install`
-
----
-
-## 📝 Notas Importantes
-
-- Todas las configuraciones usan **JavaScript**, no TypeScript
-- Las reglas están relajadas para principiantes (warnings en lugar de errores)
-- `console.log` está permitido en todas las configuraciones (útil para debugging)
-- El formateo automático se activa al guardar (`Ctrl + S`)
-
----
-
-## 🎯 Contribuciones
-
-Si encuentras algún problema o tienes sugerencias para mejorar estas configuraciones, no dudes en comunicarlo.
-
----
-
-**¡Feliz coding! 🚀**
-
+El `package.json` de `backend-nodejs/` sirve como base para servidores Express + MongoDB. Si integrás el kit en un repositorio de TP que evalúa funciones puras solo con `jest`, fusioná únicamente los scripts y `devDependencies` de linting/formato (`eslint.config.mjs` ya incluye `globals.jest` preconfigurado para reconocer `describe`, `test` y `expect`).

@@ -4,6 +4,17 @@
     "color-function-notation": null,
     "alpha-value-notation": null,
     "comment-empty-line-before": null,
+    "at-rule-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "custom-property-empty-line-before": null,
+    "media-feature-range-notation": null,
+    "property-no-vendor-prefix": null,
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": ["tailwind", "apply", "layer", "config", "theme", "utility", "custom-variant"]
+      }
+    ],
     "declaration-block-no-duplicate-properties": true,
     "declaration-block-no-redundant-longhand-properties": true,
     "property-no-unknown": true,
@@ -13,6 +24,7 @@
   },
   "ignoreFiles": [
     "**/*.js",
+    "**/*.mjs",
     "**/node_modules/**",
     "**/dist/**",
     "**/build/**"

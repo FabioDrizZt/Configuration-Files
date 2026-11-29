@@ -1,52 +1,30 @@
-# Configuración para Proyectos React con Vite
+# Configuración para Proyectos React 19 con Vite 6 (Módulo 4)
 
-Esta configuración está optimizada para proyectos React con Vite y JavaScript, incluyendo todas las herramientas de desarrollo necesarias.
+Configuración oficial 2027 optimizada para Single Page Applications (**SPA**) en **React 19** y **Vite 6** con JavaScript, **ESLint 10 (Flat Config)**, reglas de **React Hooks**, accesibilidad JSX (**`jsx-a11y` + `axe-linter`**), **Stylelint 18** y **Prettier 3**.
 
 ## 🚀 Instalación
 
-1. Copia todos los archivos de esta carpeta a tu proyecto React
-2. Abre una terminal en la carpeta del proyecto y ejecuta:
+1. Copiá todos los archivos de esta carpeta a la raíz de tu proyecto React.
+2. Instalá las dependencias:
    ```bash
    npm install
    ```
-3. Abre VS Code y acepta instalar las extensiones recomendadas
-4. ¡Listo!
+3. Abrí VS Code y aceptá instalar las extensiones recomendadas.
 
 ## ✨ Características
 
-- ✅ **Vite** - Build tool ultrarrápido con hot reload
-- ✅ **React 18** con JavaScript (sin TypeScript)
-- ✅ **ESLint** con reglas de Airbnb para React
-- ✅ **React Hooks** linting incluido
-- ✅ **Stylelint** para validar CSS
-- ✅ **Prettier** con soporte JSX
-- ✅ **Snippets de React** predefinidos
-- ✅ Formateo y corrección automática al guardar
+- ✅ **Vite 6** — Servidor de desarrollo instantáneo en puerto `5173` y builds optimizados
+- ✅ **React 19** con JavaScript moderno (sin ruido de `prop-types` ni `import React`)
+- ✅ **ESLint 10 (`eslint.config.mjs`)** con reglas oficiales de React Hooks, Fast Refresh y accesibilidad `jsx-a11y`
+- ✅ **Stylelint 18** con soporte para CSS nativo y directivas de Tailwind CSS
+- ✅ **Prettier 3** con soporte JSX y formateo automático al guardar (`Ctrl + S`)
 
 ## 📝 Scripts Disponibles
 
-- `npm run dev` - Inicia el servidor de desarrollo con Vite (hot reload)
-- `npm run build` - Construye la aplicación para producción
-- `npm run preview` - Previsualiza la versión de producción localmente
-- `npm run lint` - Revisa JavaScript (JSX) y CSS
-- `npm run lint:fix` - Corrige automáticamente errores
-- `npm run lint:js` - Solo revisa JavaScript/JSX
-- `npm run lint:css` - Solo revisa CSS
-- `npm run format` - Formatea todo el código
-- `npm run format:check` - Verifica el formato
-
-## 🎯 Reglas Especiales para React
-
-- `console.log` permitido (útil para debugging)
-- `react/react-in-jsx-scope` desactivado (React 17+)
-- `prop-types` como warning (no bloquea)
-- Componentes funcionales sin restricciones de definición
-
-## 🎯 Ideal para
-
-- Proyectos React modernos con Vite
-- Aplicaciones con hooks
-- Desarrollo rápido con hot reload instantáneo
-- Cuando necesitas calidad de código profesional
-- Proyectos que requieren builds rápidos y optimizados
-
+- `npm run dev` — Inicia el servidor de desarrollo Vite con Hot Module Replacement (HMR)
+- `npm run build` — Compila la aplicación para producción en `dist/`
+- `npm run preview` — Previsualiza localmente el build de producción
+- `npm run lint` — Audita código JavaScript/JSX y CSS
+- `npm run lint:fix` — Corrige errores automáticamente
+- `npm run format` — Formatea todo el proyecto con Prettier
+- `npm run format:check` — Verifica el formato sin editar archivos
