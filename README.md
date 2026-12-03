@@ -57,7 +57,7 @@ Este repositorio **no fuerza la instalación de ningún agente de IA** para prot
 
 1. **En el Proyecto Integrador Anual:** se permite usar asistentes de IA Generativa como herramienta profesional de productividad, declarando obligatoriamente su uso y validación manual en cada Pull Request (`## Uso de IA`) y en `DEVLOG.md`.
 2. **En Exámenes Parciales Presenciales (con grabación OBS):**
-   - ✅ **Permitido:** todas las extensiones de este repositorio (`ESLint`, `Prettier`, `Stylelint`, `Error Lens`, `axe-linter`, `REST Client`, `MongoDB`) y **únicamente autocompletado _inline_ sin chat ni prompt** (ej.: **Supermaven** `supermaven.supermaven`).
+   - ✅ **Permitido:** todas las extensiones de este repositorio (`ESLint`, `Prettier`, `Stylelint`, `Error Lens`, `axe-linter`, `REST Client`, `MongoDB`) y **únicamente autocompletado _inline_ sin chat ni prompt** (ej.: [**Gemini Code Assist**](https://marketplace.visualstudio.com/items?itemName=Google.geminicodeassist) `Google.geminicodeassist`). Los archivos `.vscode/settings.json` incluidos ya preconfiguran `geminicodeassist.inlineSuggestions.enableAuto: true` y `geminicodeassist.displayInlineContextHint: false` para ocultar los prompts flotantes.
    - 🚫 **Estricto — Antes de iniciar OBS en un parcial:** deshabilitá cualquier extensión de chat o agente autónomo (GitHub Copilot Chat, Cursor Agent, Continue, Codeium Chat, etc.) y cerrá aplicaciones personales para cumplir con el protocolo de integridad académica y la **Ley 25.326**.
 
 ---
